@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Advanced Weather Intel Dashboard 🛰️
 
-## Getting Started
+A high-performance, type-safe meteorological analytics platform built using Next.js, TypeScript, and Tailwind CSS. The application bypasses heavy charting libraries in favor of native vector mathematics, processes live geocoding streams with smart performance debouncing, and features a rule-based predictive intelligence engine to deliver actionable health and safety recommendations.
 
-First, run the development server:
+▶️ **[Live Production Deployment](https://advanced-weather-pro.vercel.app)**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ System Architecture & Data Flow
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The platform decouples data ingestion, client state orchestration, and UI rendering layers to achieve maximum efficiency and sub-second load times.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ✨ Core Engineering Features
 
-## Learn More
+### 1. Proactive Predictive Intelligence Matrix (`WeatherInsights.tsx`)
 
-To learn more about Next.js, take a look at the following resources:
+Instead of just presenting raw numbers, the app evaluates current conditions and a 6-hour lookahead window using World Meteorological Organization (WMO) synoptic codes. It dynamically outputs human-readable advice:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Active Rain/Drizzle:** Automatically alerts the user and prompts them to carry an umbrella.
+- **Precipitation Imminent:** Monitors short-term forecast trends and alerts users to incoming rain before it starts.
+- **Extreme Thermal Thresholds:** Triggers specific health advisories when temperatures exceed 35°C or drop below 10°C.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 2. Native SVG Charting Engine (`HourlyChart.tsx`)
 
-## Deploy on Vercel
+To minimize bundle size and eliminate third-party layout overhead, the 12-hour temperature trend is rendered using hand-mapped native SVG elements.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Computes exact vector coordinates `(x, y)` relative to variable dynamic temperature ranges.
+- Implements smooth responsive pathing commands (`M`, `L`, `Z`) with micro-interaction hover glows.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 3. Asynchronous Debounced Geocoding Search (`SearchInput.tsx`)
+
+- Integrates the Open-Meteo/Photon geocoding engine to seamlessly convert city queries to global coordinates.
+- Utilizes a custom `useDebounce` React hook to stall API requests for 500ms while typing, preventing server spamming and optimizing network overhead.
+
+### 4. Persistent Client Cache (`localStorage`)
+
+- Allows users to bookmark location targets globally using a custom tracking array.
+- Hydrates pinned shortcuts immediately upon browser initialization to reduce layout shifts and minimize initial data fetching latency.
+
+---
+
+## 🎛️ Technology Stack
+
+- **Framework:** Next.js 16 (App Router Framework)
+- **Language:** TypeScript (Strict Compilation Mode)
+- **Styling:** Tailwind CSS (Fluid utility grids & frosted glass backdrop-filters)
+- **Deployment:** Vercel Global Edge Network CDN
+
+---
